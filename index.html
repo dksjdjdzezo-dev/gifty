@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Ivana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffb3c1;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        .container { text-align: center; width: 85%; max-width: 650px; }
+
+        .screen { display: none; animation: fadeIn 0.8s ease-in-out forwards; }
+        .screen.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary-pink); font-size: 3.5rem; margin-bottom: 20px; }
+        p { line-height: 1.8; color: #444; font-size: 1.1rem; }
+
+        .envelope-icon { font-size: 120px; color: var(--primary-pink); cursor: pointer; transition: 0.3s; }
+        .envelope-icon:hover { transform: scale(1.1) rotate(5deg); }
+
+        button {
+            background: var(--primary-pink); color: white; border: none;
+            padding: 15px 40px; border-radius: 30px; font-size: 1.2rem;
+            cursor: pointer; margin-top: 30px; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); }
+
+        .date-header { font-weight: bold; color: var(--primary-pink); font-size: 1.5rem; display: block; margin-bottom: 10px; }
+        
+        .slovak-msg { font-size: 1.3rem; font-style: italic; white-space: pre-line; color: #d63384; }
+
+        #no-btn { position: relative; transition: 0.1s; }
+        
+        #music-toggle {
+            position: fixed; top: 20px; right: 20px; 
+            background: white; border-radius: 50%; width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="music-toggle" onclick="toggleMusic()">🎵</div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/1vduypvfw1nu0euo1wc1q/videoplayback.1769888624807.publer.com.mp4?rlkey=75v2xyk4h1k0jwitfzldvms28&st=w3gedgtb&raw=1" type="audio/mp4">
+    </audio>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <h1>To: Ivana</h1>
+            <div class="envelope-icon" onclick="startApp()">✉️</div>
+            <p>You have a new message from Zaid</p>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>Hi, my Iva...</h1>
+            <p>I've been waiting for this moment to tell you something special. Are you ready?</p>
+            <button onclick="nextScreen(3)">Hey</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h1>Do you love me? ❤️</h1>
+            <div style="height: 150px; display: flex; align-items: center; justify-content: center; gap: 20px;">
+                <button onclick="nextScreen(4)">Yes, I do!</button>
+                <button id="no-btn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="screen4" class="screen">
+            <span class="date-header">February 11 - Promise Day 🤝</span>
+            <h1>I Promise You...</h1>
+            <p>My dearest Ivana, today I want to make a promise that I will keep for the rest of my life. I promise to be your strength when you are weak, your laughter when you are sad, and your home when you feel lost. I promise to cherish every second we spend together and to never let go of your hand. You are my priority, my heart, and my future. I promise to love you more with every heartbeat.</p>
+            <button onclick="nextScreen(5)">Next Day</button>
+        </div>
+
+        <div id="screen5" class="screen">
+            <span class="date-header">February 12 - Hug Day 🤗</span>
+            <h1>Warmth of My Heart</h1>
+            <p>If I could have one wish right now, it would be to have you in my arms. A hug from you is the only place where I feel truly safe and at peace. I want to hold you so tight that you can hear my heart beating only for you. Until I can hold you for real, please feel this virtual hug. I want to spend my life wrapping my arms around you and protecting you from the whole world.</p>
+            <button onclick="nextScreen(6)">Next Day</button>
+        </div>
+
+        <div id="screen6" class="screen">
+            <span class="date-header">February 13 - Kiss Day 💋</span>
+            <h1>Sending My Love</h1>
+            <p>Every time I think of you, I imagine the sweetness of your kiss. A kiss that tells you everything I can't put into words. I want to kiss your forehead to show you I'm here, and kiss your lips to show you how much I adore you. I'm sending you a million kisses today, each one carrying a piece of my soul. I love you so much, Iva. You are the most beautiful girl in the world.</p>
+            <button onclick="nextScreen(7)">The Big Day</button>
+        </div>
+
+        <div id="screen7" class="screen">
+            <span class="date-header">February 14 - Valentine's Day 🌹</span>
+            <h1>My Eternal Valentine</h1>
+            <p>Happy Valentine’s Day, my queen Ivana. They say love is a journey, and I’m so glad I’m walking this path with you. You’ve turned my world into a beautiful garden. <br><br>
+            <i>"In your smile, I see something more beautiful than the stars. <br>
+            In your heart, I’ve found a love I never knew existed. <br>
+            You are my everything, my love, my life."</i><br><br>
+            Every day with you feels like Valentine’s Day. I love you endlessly.</p>
+            <button onclick="nextScreen(8)">Last thing...</button>
+        </div>
+
+        <div id="screen8" class="screen">
+            <h1>Moja milovaná Ivana</h1>
+            <p class="slovak-msg">
+                Moja drahá Iva, 
+                si to najkrajšie, čo ma v živote stretlo. Každý deň ďakujem Bohu, že ťa mám. Si moja láska, moja spriaznená duša a moje všetko. 
+
+                Sľubujem ti, že tu budem pre teba v dobrých aj zlých časoch. Moje srdce bije len pre teba a nikdy ťa neprestanem milovať. Chcem s tebou zostarnúť a robiť ťa šťastnou každý jeden deň.
+
+                Milujem ťa viac než čokoľvek na tomto svete. Navždy tvoj, Zaid. ❤️
+            </p>
+            <hr style="border: 0; border-top: 1px solid var(--soft-pink); margin: 20px 0;">
+            <p style="font-size: 0.9rem; color: #888;">
+                (I love you more than anything in this world. Forever yours, Zaid.)
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function startApp() {
+            music.play().catch(() => console.log("User interaction needed for audio"));
+            nextScreen(2);
+        }
+
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMusic() {
+            if (music.paused) music.play();
+            else music.pause();
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
